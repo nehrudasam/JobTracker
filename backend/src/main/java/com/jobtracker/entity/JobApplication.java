@@ -1,6 +1,10 @@
 package com.jobtracker.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 @Entity
@@ -10,15 +14,22 @@ public class JobApplication {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Company name is required.")
+    @Size(max = 150, message = "Company name must be 150 characters or fewer.")
     @Column(nullable = false, length = 150)
     private String company;
 
+    @NotBlank(message = "Job role is required.")
+    @Size(max = 150, message = "Job role must be 150 characters or fewer.")
     @Column(nullable = false, length = 150)
     private String role;
 
+    @NotNull(message = "Applied date is required.")
     @Column(name = "applied_date", nullable = false)
     private LocalDate appliedDate;
 
+    @NotBlank(message = "Status is required.")
+    @Pattern(regexp = "(?i)APPLIED|INTERVIEW|REJECTED|OFFER", message = "Status must be one of: APPLIED, INTERVIEW, REJECTED, OFFER.")
     @Column(nullable = false, length = 30)
     private String status;
 

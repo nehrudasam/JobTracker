@@ -2,6 +2,7 @@ package com.jobtracker.controller;
 
 import com.jobtracker.entity.JobApplication;
 import com.jobtracker.service.JobApplicationService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -9,7 +10,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/applications")
-@CrossOrigin(origins = "http://localhost:5173")
 public class JobApplicationController {
     private final JobApplicationService service;
 
@@ -29,13 +29,13 @@ public class JobApplicationController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public JobApplication create(@RequestBody JobApplication application) {
+    public JobApplication create(@Valid @RequestBody JobApplication application) {
         return service.create(application);
     }
 
     @PutMapping("/{id}")
     public JobApplication update(@PathVariable Long id,
-                                 @RequestBody JobApplication application) {
+                                 @Valid @RequestBody JobApplication application) {
         return service.update(id, application);
     }
 
